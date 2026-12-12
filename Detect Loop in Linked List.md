@@ -17,9 +17,50 @@ The problem can be found at the following link: [Question Link](https://www.geek
 - **Expected Time Complexity:** O(n)
 - **Expected Auxiliary Space Complexity:** O(1)
 
-### Accepted Solutions (2)
+### Accepted Solutions (3)
 
 #### Solution 1 (C++)
+
+- **Submitted:** 2026-12-13 01:16:53
+- **Status:** Correct
+- **Marks:** 0
+
+```cpp
+/* Linked List Node Structure
+class Node {
+   public:
+    int data;
+    Node *next;
+
+    Node(int x) {
+        data = x;
+        next = nullptr;
+    }
+} */
+// using slow and Fast pointer
+
+class Solution {
+  public:
+    bool detectLoop(Node* head) {
+        // code here
+        Node* slow=head;
+        Node*fast=head;
+        while(fast&&fast->next)
+        {
+            slow=slow->next;
+            fast=fast->next->next;
+            
+            if(slow==fast)
+            {
+                return 1;
+            }
+        }
+        return 0;
+    }
+};
+```
+
+#### Solution 2 (C++)
 
 - **Submitted:** 2026-12-13 01:02:49
 - **Status:** Correct
@@ -71,7 +112,7 @@ class Solution {
 };
 ```
 
-#### Solution 2 (C++)
+#### Solution 3 (C++)
 
 - **Submitted:** 2026-12-13 00:59:06
 - **Status:** Correct
@@ -121,4 +162,4 @@ class Solution {
 };
 ```
 
-*Generated on: 13/12/2026, 01:15:31*
+*Generated on: 13/12/2026, 01:17:08*
