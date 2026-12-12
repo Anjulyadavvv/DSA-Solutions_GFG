@@ -71,3 +71,54 @@ class Solution {
 };
 ```
 
+#### Solution 2 (C++)
+
+- **Submitted:** 2026-12-13 00:59:06
+- **Status:** Correct
+- **Marks:** 4
+
+```cpp
+/* Linked List Node Structure
+class Node {
+   public:
+    int data;
+    Node *next;
+
+    Node(int x) {
+        data = x;
+        next = nullptr;
+    }
+} */
+
+class Solution {
+  public:
+//   bool check(vector<Node*>&visited,Node*curr)
+//   {
+//       for(int i=0;i<visited.size();i++)
+//       {
+//           if(curr==visited[i])
+//           {
+//               return 1;
+//           }
+//       }
+//       return 0;
+//   }
+    bool detectLoop(Node* head) {
+        // code here
+        Node*curr=head;
+        //vector to store address
+       unordered_map<Node*,bool>visited;
+        while(curr)
+        {
+            if(visited[curr]==1)
+            return 1;
+            
+            visited[curr]=1;
+            curr=curr->next;
+        }
+        return 0;
+    }
+};
+```
+
+*Generated on: 13/12/2026, 01:15:31*
