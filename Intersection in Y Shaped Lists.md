@@ -21,9 +21,71 @@ The problem can be found at the following link: [Question Link](https://www.geek
 - **Expected Time Complexity:** O(n + m)
 - **Expected Auxiliary Space Complexity:** O(1)
 
-### Accepted Solutions (1)
+### Accepted Solutions (2)
 
 #### Solution 1 (C++)
+
+- **Submitted:** 2026-12-15 01:17:21
+- **Status:** Correct
+- **Marks:** 0
+
+```cpp
+/* Structure of a Linked List node
+class Node {
+public:
+    int data;
+    Node* next;
+
+    Node(int x) {
+        data = x;
+        next = nullptr;
+    }
+};*/
+
+class Solution {
+  public:
+    Node* intersectPoint(Node* head1, Node* head2) {
+        //  code here
+        //join last node to any head here using head 2
+        Node*join=head2;
+        while(join->next)
+        {
+            join=join->next;
+        }
+        join->next=head2;
+        // now loop is created problem became siimlira to detect loop in ll
+        // now chooose head1 as starting 
+        Node*slow=head1;
+        Node*fast=head1;
+        //detect loop 
+        while(fast &&fast->next)
+        {
+            slow=slow->next;
+            fast=fast->next->next;
+            //where they mmeet
+            if(slow==fast)
+            {
+                break;
+            }
+        }
+        //if there is no intersection
+        if(fast==NULL || fast->next==NULL)
+        {
+            return NULL;
+        }
+        // now if loop is there and there is intersection
+        slow=head1;
+        while(slow!=fast)
+        {
+            slow=slow->next;
+            fast=fast->next;
+        }
+        return slow;
+    }
+};
+```
+
+#### Solution 2 (C++)
 
 - **Submitted:** 2026-12-15 00:44:03
 - **Status:** Correct
@@ -87,4 +149,4 @@ class Solution {
 };
 ```
 
-*Generated on: 15/12/2026, 00:48:40*
+*Generated on: 15/12/2026, 01:18:59*
