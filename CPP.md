@@ -1,4 +1,4 @@
-## 01. CPP
+## 01. Clone LL with Next and Random
 
 The problem can be found at the following link: [Question Link](https://www.geeksforgeeks.org/problems/clone-a-linked-list-with-next-and-random-pointer/1)
 
