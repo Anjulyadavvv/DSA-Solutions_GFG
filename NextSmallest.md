@@ -1,4 +1,4 @@
-## 01. Intuition
+## 01. Next Smallest 
 
 The problem can be found at the following link: [Question Link](https://www.geeksforgeeks.org/problems/immediate-smaller-element1142/1)
 
