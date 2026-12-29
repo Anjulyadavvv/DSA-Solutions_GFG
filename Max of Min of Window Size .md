@@ -1,4 +1,4 @@
-## 01. Relation to your big testcase
+## 01. Max of Min of Window Size 
 
 The problem can be found at the following link: [Question Link](https://www.geeksforgeeks.org/problems/maximum-of-minimum-for-every-window-size3453/1)
 
